@@ -19,6 +19,10 @@
     "./scan-detect": {
       "types": "./dist/formats/scan/detect.d.ts",
       "import": "./dist/formats/scan/detect.js"
+    },
+    "./sniff": {
+      "types": "./dist/formats/sniff.d.ts",
+      "import": "./dist/formats/sniff.js"
     }
   },
   "files": [

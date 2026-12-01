@@ -64,13 +64,14 @@ npm install github:hikashop-nicolas/scoredit
 ```
 
 Pin a commit (`github:hikashop-nicolas/scoredit#<commit>`) for reproducible builds. The package
-is an ES module with three entry points:
+is an ES module with four entry points:
 
 | Import | What |
 |---|---|
 | `scoredit` | everything below |
 | `scoredit/scan-worker` | the module worker that runs a scan off the main thread |
 | `scoredit/scan-detect` | `looksLikeSheetMusic` alone, without the scan pipeline |
+| `scoredit/sniff` | `isScorePdf` and the other quick looks at a file's bytes, without the renderer |
 
 Heavy parts are imported on first use only: pdf.js (PDF reading), jsPDF and svg2pdf.js (PDF
 export), onnxruntime-web (scans) and the MP3 encoder.
