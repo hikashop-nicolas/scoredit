@@ -37,7 +37,7 @@ of the score. No server, no framework, MIT licence.
 - A built-in synthesizer that needs no download; recorded instruments (MuseScore_General) on
   request, kept in Cache Storage.
 - UI strings in English, French, German, Spanish, Portuguese, Russian, Japanese, Chinese,
-  Italian, Polish, Korean and Turkish.
+  Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hebrew, Arabic, Persian and Traditional Chinese.
 
 **Editing**
 - Note input from the computer keyboard (MuseScore's shortcuts), by tap or click, by touch and

@@ -1,6 +1,20 @@
 // scoredit's own strings, so the library is multilingual on its own. The locale comes from
 // the browser's preferred languages (base language, first match), English otherwise;
 // hosts may force one with setLocale().
+import nl from "./locales/nl";
+import sv from "./locales/sv";
+import nb from "./locales/nb";
+import da from "./locales/da";
+import uk from "./locales/uk";
+import cs from "./locales/cs";
+import sk from "./locales/sk";
+import bg from "./locales/bg";
+import sr from "./locales/sr";
+import hr from "./locales/hr";
+import he from "./locales/he";
+import ar from "./locales/ar";
+import fa from "./locales/fa";
+import zhTW from "./locales/zh-TW";
 
 export type Dict = Record<string, string>;
 
@@ -34,12 +48,12 @@ const PRACTICE: Record<string, Dict> = {
 };
 for (const [code, d] of Object.entries({ en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr })) Object.assign(d, PRACTICE[code]);
 
-const LOCALES: Record<string, Dict> = { en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr };
+const LOCALES: Record<string, Dict> = { en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, he, ar, fa, "zh-TW": zhTW };
 
 function detect(): Dict {
   const langs = typeof navigator !== "undefined" ? (navigator.languages ?? [navigator.language]) : [];
   for (const l of langs) {
-    const base = (l || "").toLowerCase().split("-")[0];
+    const base = localeOf((l || ""));
     if (LOCALES[base]) return LOCALES[base];
   }
   return en;
@@ -49,9 +63,18 @@ let active: Dict = detect();
 
 /** Forces a locale (e.g. "fr"); unknown codes fall back to English. */
 export function setLocale(code: string): void {
-  active = LOCALES[code] ?? en;
+  active = LOCALES[localeOf(code)] ?? en;
 }
 
 export function t(key: string): string {
   return active[key] ?? en[key] ?? key;
+}
+
+/** Dictionary code for a language tag: zh-TW/HK/MO/Hant is Traditional Chinese, no/nn Bokmål, iw Hebrew. */
+function localeOf(tag: string): string {
+  const parts = tag.toLowerCase().split("-");
+  const base = parts[0]!;
+  if (base === "zh" && parts.some((p) => p === "tw" || p === "hk" || p === "mo" || p === "hant")) return "zh-TW";
+  if (base === "no" || base === "nn") return "nb";
+  return base === "iw" ? "he" : base;
 }
