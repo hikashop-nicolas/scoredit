@@ -1,7 +1,9 @@
 import * as scoreditLib from "../src/index";
 import { layoutKeys, keyRange, noteLane } from "../src/ui/keyboard";
 import * as scoreditRebuild from "../src/edit/rebuild";
-import { SOUNDS_CDN, createScoreViewer, loadScore, loadScoreAsync, partFamily, remoteSounds, webMidiInput, type MidiInput, type ScoreViewerHandle } from "../src/index";
+import { SOUNDS_CDN, createScoreViewer, initLocale, loadScore, loadScoreAsync, partFamily, remoteSounds, webMidiInput, type MidiInput, type ScoreViewerHandle } from "../src/index";
+
+await initLocale();
 
 // Recorded sounds: from the local corpus copy of scoredit-sounds, or ?sounds=cdn for jsDelivr.
 const sounds = remoteSounds({ base: new URLSearchParams(location.search).get("sounds") === "cdn" ? SOUNDS_CDN : new URL("corpus/sounds/gm/", location.href).href });

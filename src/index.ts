@@ -26,7 +26,7 @@ export { ChordGrouper, midiDeduper, parseControl, parseNote, webMidiInput, webMi
 export { PRACTICE_DEFAULTS } from "./ui/bar";
 export { SPEED_STEP, TIME_WINDOW, TimeMatcher, WaitMatcher, beatClicks, cleanPass, countIn, handParts, heardAt, heardWhen, loopRange, nextSpeed, practiceGroups, practisedBy, timeWindow, type Click, type ExpectedNote, type PracticeCounts, type PracticeGroup, type PracticeTarget, type TimeOutcome, type Timing } from "./play/practice";
 export { remoteSounds, SOUNDS_CDN, type RemoteSoundsOptions, type SoundDownloads, type SoundRequest } from "./play/sounds";
-export { setLocale, t } from "./ui/i18n";
+export { initLocale, setLocale, t } from "./ui/i18n";
 export { audioRunning, getVolume, resumeAudio, setVolume } from "./play/player";
 export { isNotationMidi, isScorePdf, pdfNotationApp } from "./formats/sniff";
 export { embedScore, exportPdf, renderPages, type FontScript, type FontSource, type PageOptions, type Paper, type PdfExportOptions, type PdfFonts } from "./render/pdf-export";

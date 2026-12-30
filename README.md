@@ -37,7 +37,7 @@ of the score. No server, no framework, MIT licence.
 - A built-in synthesizer that needs no download; recorded instruments (MuseScore_General) on
   request, kept in Cache Storage.
 - UI strings in English, French, German, Spanish, Portuguese, Russian, Japanese, Chinese,
-  Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hungarian, Hebrew, Arabic, Persian and Traditional Chinese.
+  Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hungarian, Romanian, Greek, Finnish, Vietnamese, Indonesian, Hebrew, Arabic, Persian and Traditional Chinese.
 
 **Editing**
 - Note input from the computer keyboard (MuseScore's shortcuts), by tap or click, by touch and
@@ -118,7 +118,8 @@ The handle (`ScoreViewerHandle`) has `score`, `setScore`, `layout`/`setLayout`,
 `setMidiInput`, `practice`/`setPractice`, `practiceStatus`, `setReadingMode`, `getBarEnd` (a
 slot in the bar for the host's own buttons), `relayout` and `destroy`.
 
-Other helpers: `setLocale("fr")` forces a UI language (the browser's is used otherwise),
+Other helpers: `initLocale()` loads the browser's language and `setLocale("fr")` another one (await either before
+creating a viewer; until then the texts are English),
 `getVolume`/`setVolume`, `partFamily(part)` (keys, guitar, bass, drums, strings, winds, brass,
 voice), `breakSystems` and `buildTimeline` for hosts that lay out or play scores themselves.
 
