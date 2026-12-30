@@ -11,6 +11,7 @@ import sk from "./locales/sk";
 import bg from "./locales/bg";
 import sr from "./locales/sr";
 import hr from "./locales/hr";
+import hu from "./locales/hu";
 import he from "./locales/he";
 import ar from "./locales/ar";
 import fa from "./locales/fa";
@@ -48,7 +49,7 @@ const PRACTICE: Record<string, Dict> = {
 };
 for (const [code, d] of Object.entries({ en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr })) Object.assign(d, PRACTICE[code]);
 
-const LOCALES: Record<string, Dict> = { en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, he, ar, fa, "zh-TW": zhTW };
+const LOCALES: Record<string, Dict> = { en, fr, ja, es, de, pt, ru, zh, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, hu, he, ar, fa, "zh-TW": zhTW };
 
 function detect(): Dict {
   const langs = typeof navigator !== "undefined" ? (navigator.languages ?? [navigator.language]) : [];
